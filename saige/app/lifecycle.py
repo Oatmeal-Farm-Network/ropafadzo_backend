@@ -100,7 +100,7 @@ async def app_lifespan(app: FastAPI):
 
     # JWT startup canary
     try:
-        from jose import jwt as _jwt
+        import jwt as _jwt
         from core.config import JWT_SECRET, JWT_ALGORITHM
         from datetime import datetime, timedelta, timezone
 

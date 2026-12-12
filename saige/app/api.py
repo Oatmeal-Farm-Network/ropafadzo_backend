@@ -412,7 +412,7 @@ async def readiness_check(request: Request):
     checks = {"graph": True, "jwt": False, "firestore": False}
     # JWT canary — fail loudly if SECRET_KEY cannot round-trip a token
     try:
-        from jose import jwt as _jwt
+        import jwt as _jwt
         from core.config import JWT_SECRET, JWT_ALGORITHM
         from datetime import datetime, timedelta, timezone
 
